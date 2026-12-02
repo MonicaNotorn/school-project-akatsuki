@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#070a1f">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="مجلة مدار – مجلة فضاء تفاعلية | Interactive space magazine by Team Akatsuki">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>مجلة مدار | Madar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="prog"></div>
+<div class="neb a"></div><div class="neb b"></div><div class="neb c"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="totop" aria-label="Top">↑</button>
+
+<header>
+  <h1 data-i="مجلة مدار|Madar Magazine"></h1>
+  <p data-i="رحلة تفاعلية في الكون|An interactive journey through the universe"></p>
+</header>
+<nav aria-label="Pages">
+  <button class="on" data-p="0" data-i="🌌 الغلاف|🌌 Cover"></button>
+  <button data-p="1" data-i="🪐 قارن الكواكب|🪐 Compare"></button>
+  <button data-p="2" data-i="🚀 رحلات الفضاء|🚀 Missions"></button>
+  <button data-p="3" data-i="⚖️ وزنك في الفضاء|⚖️ Your Weight"></button>
+  <button data-p="4" data-i="🔭 استكشف|🔭 Explore"></button>
+  <button data-p="5" data-i="🧠 اختبر نفسك|🧠 Quiz"></button>
+  <button data-p="6" data-i="🔴 الفريق|🔴 Team"></button>
+  <button class="lg" id="lang" data-nosfx>English</button>
+  <button class="ic" id="snd" aria-label="Sound" data-nosfx>🔊</button>
+  <button class="ic" id="mus" aria-label="Music" data-nosfx>🎵</button>
+</nav>
+
+<main>
+<section class="pg on" id="p0">
+  <h2 data-i="النظام الشمسي أمامك الآن|The Solar System, Live"></h2>
+  <p data-i="ثمانية كواكب تدور حول الشمس بسرعات مختلفة. اضغط على أي كوكب أو على الشمس، وحرّك الشريط لتتحكم في الزمن، ثم أطلق صاروخًا إلى الكوكب الذي تختاره 🚀|Eight planets orbit the Sun at different speeds. Click a planet or the Sun, control time with the slider, then launch a rocket at your chosen planet 🚀"></p>
+  <canvas id="sys" tabindex="0" role="img" aria-label="Solar system"></canvas>
+  <div class="ctl"><label for="spd" data-i="سرعة الزمن|Time speed"></label><input id="spd" type="range" min="0" max="8" step=".5" value="1"><b id="spv">×1</b><button class="chipb" id="pz" aria-label="Pause" data-nosfx>⏸</button></div>
+  <div class="ctl" id="chips" style="gap:8px"></div>
+  <div class="box pinfo"></div>
+  <div class="tiles">
+    <div class="tile" data-tilt><big class="cnt" data-to="8" data-d="0">8</big><span data-i="كواكب|planets"></span></div>
+    <div class="tile" data-tilt><big class="cnt" data-to="4.6" data-d="1">4.6</big><span data-i="مليار سنة عمر الشمس|billion years: the Sun’s age"></span></div>
+    <div class="tile" data-tilt><big class="cnt" data-to="99.8" data-d="1">99.8</big><span data-i="% من كتلة النظام في الشمس|% of the system’s mass is the Sun"></span></div>
+    <div class="tile" data-tilt><big class="cnt" data-to="149.6" data-d="1">149.6</big><span data-i="مليون كم من الأرض للشمس|million km from Earth to the Sun"></span></div>
+  </div>
+  <div class="box"><b data-i="🏅 إنجازاتك|🏅 Your badges"></b> <span class="by" id="bcount"></span><div class="badges" id="badges"></div></div>
+  <p class="by" data-i="إعداد فريق Akatsuki · فصل 2/9|By Team Akatsuki · Class 2/9"></p>
+</section>
+
+<section class="pg" id="p1">
+  <h2 data-i="قارن الكواكب|Compare the Planets"></h2>
+  <p data-i="اختر ما تريد مقارنته، ثم اضغط على أي كوكب لعرض تفاصيله. المقياس تقريبي لتوضيح الفروق الكبيرة.|Pick what to compare, then click a planet for details. The scale is approximate so huge differences stay readable."></p>
+  <div class="ctl" id="mets"></div>
+  <div class="box" id="bars"></div>
+  <div class="box pinfo"></div>
+</section>
+
+<section class="pg" id="p2">
+  <h2 data-i="أهم محطات استكشاف الفضاء|Milestones of Space Exploration"></h2>
+  <p data-i="اضغط على أي حدث لقراءة التفاصيل، أو فلتر الأحداث حسب النوع.|Click an event to read more, or filter events by type."></p>
+  <div class="ctl" id="tf"></div>
+  <div class="tl" id="tl"></div>
+</section>
+
+<section class="pg" id="p3">
+  <h2 data-i="كم يزن جسمك على كواكب أخرى؟|How Much Would You Weigh Elsewhere?"></h2>
+  <p data-i="الجاذبية تختلف من جرم لآخر، فيتغير وزنك وإن بقيت كتلتك ثابتة.|Gravity differs from world to world, so your weight changes even though your mass stays the same."></p>
+  <div class="ctl"><label for="kg" data-i="وزنك على الأرض (كجم)|Your weight on Earth (kg)"></label><input id="kg" type="number" min="1" max="300" value="50"></div>
+  <div class="box" id="wt"></div>
+  <h3 data-i="🦘 كم ستقفز؟|🦘 How high could you jump?"></h3>
+  <div class="ctl"><label for="jh" data-i="قفزتك على الأرض (سم)|Your jump on Earth (cm)"></label><input id="jh" type="number" min="5" max="200" value="50"></div>
+  <div class="box" id="jp"></div>
+  <h3 data-i="🎂 عمرك على كل كوكب|🎂 Your age on each planet"></h3>
+  <div class="ctl"><label for="age" data-i="عمرك بالسنوات|Your age (years)"></label><input id="age" type="number" min="1" max="120" value="20"></div>
+  <div class="box" id="ag"></div>
+  <div class="box"><b data-i="هل تعلم؟|Did you know?"></b><p id="fact"></p><button class="btn" id="nf" data-i="معلومة أخرى|Another fact"></button></div>
+</section>
+
+<section class="pg" id="p4">
+  <h2 data-i="استكشف أسرار الكون|Explore the Cosmos"></h2>
+  <p data-i="بطاقات معلومات عن النجوم والثقوب السوداء والقمر ورواد الفضاء وغيرها. اضغط على أي بطاقة لتفتحها.|Info cards about stars, black holes, the Moon, astronauts and more. Click a card to open it."></p>
+  <div class="ctl" id="xf"></div>
+  <div class="xg" id="xg"></div>
+</section>
+
+<section class="pg" id="p5">
+  <h2 data-i="اختبر معلوماتك عن الفضاء|Test Your Space Knowledge"></h2>
+  <div class="box q" id="quiz"></div>
+</section>
+
+<section class="pg" id="p6">
+  <h2 data-i="فريق Akatsuki|Team Akatsuki"></h2>
+  <p data-i="خمسة أعضاء اشتركوا في صنع هذه المجلة. اضغط على أي عضو وشاهد النجوم تنطلق ✨|Five members built this magazine. Click a member and watch the stars launch ✨"></p>
+  <div class="team" id="team"></div>
+  <div class="tiles" id="tstats"></div>
+  <div class="box"><div class="akb" id="akb">☁️ Akatsuki</div><p style="margin:6px auto;text-align:center" data-i="فصل 2/9 · شكرًا لزيارتكم رحلتنا بين الكواكب 🌠|Class 2/9 · Thanks for joining our trip across the planets 🌠"></p></div>
+</section>
+</main>
+
+<script src="data.js" defer></script>
+<script src="audio.js" defer></script>
+<script src="fx.js" defer></script>
+<script src="solar.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
